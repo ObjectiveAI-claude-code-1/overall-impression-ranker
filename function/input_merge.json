@@ -1,1 +1,1 @@
-null
+{"$starlark": "{'profiles': [i['profiles'][0] for i in input]}"}

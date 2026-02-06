@@ -1,1 +1,50 @@
-null
+{
+  "type": "object",
+  "properties": {
+    "profiles": {
+      "type": "array",
+      "description": "Dating profiles to compare and rank holistically.",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "profile_pictures": {
+            "type": "array",
+            "description": "Profile photos.",
+            "minItems": 1,
+            "items": {
+              "type": "image",
+              "description": "A profile photo."
+            }
+          },
+          "bio": {
+            "type": "string",
+            "description": "Written self-description."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name."
+          },
+          "age": {
+            "type": "integer",
+            "description": "Age."
+          },
+          "occupation": {
+            "type": "string",
+            "description": "Occupation."
+          },
+          "interests": {
+            "type": "array",
+            "description": "Hobbies and interests.",
+            "items": {
+              "type": "string",
+              "description": "An interest or hobby."
+            }
+          }
+        },
+        "required": ["profile_pictures", "bio"]
+      }
+    }
+  },
+  "required": ["profiles"]
+}

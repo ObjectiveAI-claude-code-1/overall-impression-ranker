@@ -1,1 +1,122 @@
-null
+[
+  {
+    "type": "vector.completion",
+    "skip": null,
+    "map": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "[item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': 'Profile ' + str(i + 1) + ':\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + 'Photos:'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"
+        }
+      }
+    ],
+    "tools": null,
+    "responses": {
+      "$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"
+    },
+    "output": {
+      "$starlark": "output['scores']"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "skip": null,
+    "map": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "[item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': 'Profile ' + str(i + 1) + ':\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\nPhotos:'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"
+        }
+      }
+    ],
+    "tools": null,
+    "responses": {
+      "$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"
+    },
+    "output": {
+      "$starlark": "output['scores']"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "skip": null,
+    "map": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "[item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': 'Profile ' + str(i + 1) + ':\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\nPhotos:'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"
+        }
+      }
+    ],
+    "tools": null,
+    "responses": {
+      "$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"
+    },
+    "output": {
+      "$starlark": "output['scores']"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "skip": null,
+    "map": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "[item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': 'Profile ' + str(i + 1) + ':\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\nPhotos:'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"
+        }
+      }
+    ],
+    "tools": null,
+    "responses": {
+      "$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"
+    },
+    "output": {
+      "$starlark": "output['scores']"
+    }
+  },
+  {
+    "type": "vector.completion",
+    "skip": null,
+    "map": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions — a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+      },
+      {
+        "role": "user",
+        "content": {
+          "$starlark": "[item for i, p in enumerate(input['profiles']) for item in [{'type': 'text', 'text': 'Profile ' + str(i + 1) + ':\\n' + ('Name: ' + p['name'] + '\\n' if p.get('name') else '') + ('Age: ' + str(p['age']) + '\\n' if p.get('age') else '') + ('Occupation: ' + p['occupation'] + '\\n' if p.get('occupation') else '') + ('Interests: ' + ', '.join(p['interests']) + '\\n' if p.get('interests') else '') + 'Bio: ' + p['bio'] + '\\nPhotos:'}] + [{'type': 'image_url', 'image_url': {'url': pic['image_url']['url']}} for pic in p['profile_pictures']]]"
+        }
+      }
+    ],
+    "tools": null,
+    "responses": {
+      "$starlark": "['Profile ' + str(i + 1) for i in range(len(input['profiles']))]"
+    },
+    "output": {
+      "$starlark": "output['scores']"
+    }
+  }
+]

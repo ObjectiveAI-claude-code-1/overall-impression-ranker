@@ -1,1 +1,4556 @@
-[]
+[
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/alice1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/alice2.jpg"}}
+          ],
+          "bio": "Software engineer by day, amateur baker by night. Currently perfecting my sourdough starter (his name is Gerald). I'll debate you on whether Die Hard is a Christmas movie.",
+          "name": "Alice",
+          "age": 28,
+          "occupation": "Software Engineer",
+          "interests": ["baking", "hiking", "board games", "sci-fi novels"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/bob1.jpg"}}
+          ],
+          "bio": "I like to have fun.",
+          "name": "Bob",
+          "age": 30
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Alice\nAge: 28\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Bob\nAge: 30\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/bob1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Alice\nAge: 28\nOccupation: Software Engineer\nInterests: baking, hiking, board games, sci-fi novels\nBio: Software engineer by day, amateur baker by night. Currently perfecting my sourdough starter (his name is Gerald). I'll debate you on whether Die Hard is a Christmas movie.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Bob\nAge: 30\nBio: I like to have fun.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/bob1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Alice\nAge: 28\nOccupation: Software Engineer\nInterests: baking, hiking, board games, sci-fi novels\nBio: Software engineer by day, amateur baker by night. Currently perfecting my sourdough starter (his name is Gerald). I'll debate you on whether Die Hard is a Christmas movie.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Bob\nAge: 30\nBio: I like to have fun.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/bob1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Alice\nAge: 28\nOccupation: Software Engineer\nInterests: baking, hiking, board games, sci-fi novels\nBio: Software engineer by day, amateur baker by night. Currently perfecting my sourdough starter (his name is Gerald). I'll debate you on whether Die Hard is a Christmas movie.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Bob\nAge: 30\nBio: I like to have fun.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/bob1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Alice\nAge: 28\nOccupation: Software Engineer\nInterests: baking, hiking, board games, sci-fi novels\nBio: Software engineer by day, amateur baker by night. Currently perfecting my sourdough starter (his name is Gerald). I'll debate you on whether Die Hard is a Christmas movie.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/alice2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Bob\nAge: 30\nBio: I like to have fun.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/bob1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/carol1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/carol2.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/carol3.jpg"}}
+          ],
+          "bio": "Pediatric nurse who believes laughter is the best medicine (but also actual medicine). Just finished reading Pachinko and need someone to discuss it with.",
+          "name": "Carol",
+          "age": 31,
+          "occupation": "Pediatric Nurse",
+          "interests": ["reading", "salsa dancing", "cooking", "volunteering", "travel"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/dave1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/dave2.jpg"}}
+          ],
+          "bio": "Architect who gets unreasonably excited about well-designed door handles. I spent three weeks in Oaxaca taking a mole-making class.",
+          "name": "Dave",
+          "age": 34,
+          "occupation": "Architect",
+          "interests": ["architecture", "cooking", "photography", "puns"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/eve1.jpg"}}
+          ],
+          "bio": "Looking for my partner in crime. Love to laugh and have fun. Fluent in sarcasm.",
+          "name": "Eve",
+          "age": 27
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Carol\nAge: 31\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol2.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol3.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Dave\nAge: 34\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Eve\nAge: 27\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/eve1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Carol\nAge: 31\nOccupation: Pediatric Nurse\nInterests: reading, salsa dancing, cooking, volunteering, travel\nBio: Pediatric nurse who believes laughter is the best medicine (but also actual medicine). Just finished reading Pachinko and need someone to discuss it with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol2.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol3.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Dave\nAge: 34\nOccupation: Architect\nInterests: architecture, cooking, photography, puns\nBio: Architect who gets unreasonably excited about well-designed door handles. I spent three weeks in Oaxaca taking a mole-making class.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Eve\nAge: 27\nBio: Looking for my partner in crime. Love to laugh and have fun. Fluent in sarcasm.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/eve1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Carol\nAge: 31\nOccupation: Pediatric Nurse\nInterests: reading, salsa dancing, cooking, volunteering, travel\nBio: Pediatric nurse who believes laughter is the best medicine (but also actual medicine). Just finished reading Pachinko and need someone to discuss it with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol2.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol3.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Dave\nAge: 34\nOccupation: Architect\nInterests: architecture, cooking, photography, puns\nBio: Architect who gets unreasonably excited about well-designed door handles. I spent three weeks in Oaxaca taking a mole-making class.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Eve\nAge: 27\nBio: Looking for my partner in crime. Love to laugh and have fun. Fluent in sarcasm.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/eve1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Carol\nAge: 31\nOccupation: Pediatric Nurse\nInterests: reading, salsa dancing, cooking, volunteering, travel\nBio: Pediatric nurse who believes laughter is the best medicine (but also actual medicine). Just finished reading Pachinko and need someone to discuss it with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol2.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol3.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Dave\nAge: 34\nOccupation: Architect\nInterests: architecture, cooking, photography, puns\nBio: Architect who gets unreasonably excited about well-designed door handles. I spent three weeks in Oaxaca taking a mole-making class.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Eve\nAge: 27\nBio: Looking for my partner in crime. Love to laugh and have fun. Fluent in sarcasm.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/eve1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Carol\nAge: 31\nOccupation: Pediatric Nurse\nInterests: reading, salsa dancing, cooking, volunteering, travel\nBio: Pediatric nurse who believes laughter is the best medicine (but also actual medicine). Just finished reading Pachinko and need someone to discuss it with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol2.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/carol3.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Dave\nAge: 34\nOccupation: Architect\nInterests: architecture, cooking, photography, puns\nBio: Architect who gets unreasonably excited about well-designed door handles. I spent three weeks in Oaxaca taking a mole-making class.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/dave2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Eve\nAge: 27\nBio: Looking for my partner in crime. Love to laugh and have fun. Fluent in sarcasm.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/eve1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 3
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/frank1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/frank2.jpg"}}
+          ],
+          "bio": "Marine biologist studying coral reef restoration. When I'm not underwater, I'm at a farmers market arguing about heirloom tomatoes. What's the worst movie you unironically love?",
+          "name": "Frank",
+          "age": 33,
+          "occupation": "Marine Biologist",
+          "interests": ["scuba diving", "cooking", "music", "sustainability"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/grace1.jpg"}}
+          ],
+          "bio": "Gym. Work. Repeat.",
+          "name": "Grace",
+          "age": 25,
+          "occupation": "Personal Trainer"
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/hank1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/hank2.jpg"}}
+          ],
+          "bio": "History teacher by profession, amateur stand-up comedian by delusion. I can explain the fall of Rome in under two minutes or your money back.",
+          "name": "Hank",
+          "age": 29,
+          "occupation": "History Teacher",
+          "interests": ["history", "comedy", "running", "board games"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/iris1.jpg"}}
+          ],
+          "bio": "Entrepreneur. CEO. Visionary. Only message me if you can keep up.",
+          "name": "Iris",
+          "age": 32,
+          "occupation": "CEO"
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Frank\nAge: 33\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Grace\nAge: 25\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/grace1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Hank\nAge: 29\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Iris\nAge: 32\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/iris1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Frank\nAge: 33\nOccupation: Marine Biologist\nInterests: scuba diving, cooking, music, sustainability\nBio: Marine biologist studying coral reef restoration. When I'm not underwater, I'm at a farmers market arguing about heirloom tomatoes. What's the worst movie you unironically love?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Grace\nAge: 25\nOccupation: Personal Trainer\nBio: Gym. Work. Repeat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/grace1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Hank\nAge: 29\nOccupation: History Teacher\nInterests: history, comedy, running, board games\nBio: History teacher by profession, amateur stand-up comedian by delusion. I can explain the fall of Rome in under two minutes or your money back.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Iris\nAge: 32\nOccupation: CEO\nBio: Entrepreneur. CEO. Visionary. Only message me if you can keep up.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/iris1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Frank\nAge: 33\nOccupation: Marine Biologist\nInterests: scuba diving, cooking, music, sustainability\nBio: Marine biologist studying coral reef restoration. When I'm not underwater, I'm at a farmers market arguing about heirloom tomatoes. What's the worst movie you unironically love?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Grace\nAge: 25\nOccupation: Personal Trainer\nBio: Gym. Work. Repeat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/grace1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Hank\nAge: 29\nOccupation: History Teacher\nInterests: history, comedy, running, board games\nBio: History teacher by profession, amateur stand-up comedian by delusion. I can explain the fall of Rome in under two minutes or your money back.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Iris\nAge: 32\nOccupation: CEO\nBio: Entrepreneur. CEO. Visionary. Only message me if you can keep up.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/iris1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Frank\nAge: 33\nOccupation: Marine Biologist\nInterests: scuba diving, cooking, music, sustainability\nBio: Marine biologist studying coral reef restoration. When I'm not underwater, I'm at a farmers market arguing about heirloom tomatoes. What's the worst movie you unironically love?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Grace\nAge: 25\nOccupation: Personal Trainer\nBio: Gym. Work. Repeat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/grace1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Hank\nAge: 29\nOccupation: History Teacher\nInterests: history, comedy, running, board games\nBio: History teacher by profession, amateur stand-up comedian by delusion. I can explain the fall of Rome in under two minutes or your money back.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Iris\nAge: 32\nOccupation: CEO\nBio: Entrepreneur. CEO. Visionary. Only message me if you can keep up.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/iris1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Frank\nAge: 33\nOccupation: Marine Biologist\nInterests: scuba diving, cooking, music, sustainability\nBio: Marine biologist studying coral reef restoration. When I'm not underwater, I'm at a farmers market arguing about heirloom tomatoes. What's the worst movie you unironically love?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/frank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Grace\nAge: 25\nOccupation: Personal Trainer\nBio: Gym. Work. Repeat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/grace1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Hank\nAge: 29\nOccupation: History Teacher\nInterests: history, comedy, running, board games\nBio: History teacher by profession, amateur stand-up comedian by delusion. I can explain the fall of Rome in under two minutes or your money back.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/hank2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Iris\nAge: 32\nOccupation: CEO\nBio: Entrepreneur. CEO. Visionary. Only message me if you can keep up.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/iris1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 4
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/min1.jpg"}}
+          ],
+          "bio": "Just moved to the city."
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/min2.jpg"}}
+          ],
+          "bio": "Ask me anything."
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nBio: Just moved to the city.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: Ask me anything.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nBio: Just moved to the city.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: Ask me anything.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nBio: Just moved to the city.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: Ask me anything.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nBio: Just moved to the city.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: Ask me anything.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/min2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/jack1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/jack2.jpg"}}
+          ],
+          "bio": "Veterinarian specializing in exotic animals. Yes, I have held a penguin. Always happy to hear a good book recommendation.",
+          "name": "Jack",
+          "age": 30,
+          "occupation": "Veterinarian",
+          "interests": ["animals", "fantasy novels", "hiking", "board games", "cooking"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/kate1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/kate2.jpg"}}
+          ],
+          "bio": "Documentary filmmaker with a weakness for street food and stray cats. Currently obsessed with learning pottery.",
+          "name": "Kate",
+          "age": 29,
+          "occupation": "Documentary Filmmaker",
+          "interests": ["filmmaking", "street food", "pottery", "urban gardening", "cats"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/leo1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/leo2.jpg"}}
+          ],
+          "bio": "Data scientist who moonlights as a terrible guitarist. I can find the pattern in anything except my own love life.",
+          "name": "Leo",
+          "age": 31,
+          "occupation": "Data Scientist",
+          "interests": ["guitar", "documentaries", "spicy food", "dogs"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/mia1.jpg"}}
+          ],
+          "bio": "Living my best life. Good vibes only.",
+          "name": "Mia",
+          "age": 26
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/nina1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/nina2.jpg"}}
+          ],
+          "bio": "Pastry chef who believes dessert should always come first. I spent six months in Lyon learning to make croissants.",
+          "name": "Nina",
+          "age": 28,
+          "occupation": "Pastry Chef",
+          "interests": ["baking", "travel", "wine", "yoga", "food photography"]
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Jack\nAge: 30\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Kate\nAge: 29\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Leo\nAge: 31\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Mia\nAge: 26\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/mia1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Nina\nAge: 28\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Jack\nAge: 30\nOccupation: Veterinarian\nInterests: animals, fantasy novels, hiking, board games, cooking\nBio: Veterinarian specializing in exotic animals. Yes, I have held a penguin. Always happy to hear a good book recommendation.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Kate\nAge: 29\nOccupation: Documentary Filmmaker\nInterests: filmmaking, street food, pottery, urban gardening, cats\nBio: Documentary filmmaker with a weakness for street food and stray cats. Currently obsessed with learning pottery.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Leo\nAge: 31\nOccupation: Data Scientist\nInterests: guitar, documentaries, spicy food, dogs\nBio: Data scientist who moonlights as a terrible guitarist. I can find the pattern in anything except my own love life.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Mia\nAge: 26\nBio: Living my best life. Good vibes only.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/mia1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Nina\nAge: 28\nOccupation: Pastry Chef\nInterests: baking, travel, wine, yoga, food photography\nBio: Pastry chef who believes dessert should always come first. I spent six months in Lyon learning to make croissants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Jack\nAge: 30\nOccupation: Veterinarian\nInterests: animals, fantasy novels, hiking, board games, cooking\nBio: Veterinarian specializing in exotic animals. Yes, I have held a penguin. Always happy to hear a good book recommendation.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Kate\nAge: 29\nOccupation: Documentary Filmmaker\nInterests: filmmaking, street food, pottery, urban gardening, cats\nBio: Documentary filmmaker with a weakness for street food and stray cats. Currently obsessed with learning pottery.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Leo\nAge: 31\nOccupation: Data Scientist\nInterests: guitar, documentaries, spicy food, dogs\nBio: Data scientist who moonlights as a terrible guitarist. I can find the pattern in anything except my own love life.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Mia\nAge: 26\nBio: Living my best life. Good vibes only.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/mia1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Nina\nAge: 28\nOccupation: Pastry Chef\nInterests: baking, travel, wine, yoga, food photography\nBio: Pastry chef who believes dessert should always come first. I spent six months in Lyon learning to make croissants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Jack\nAge: 30\nOccupation: Veterinarian\nInterests: animals, fantasy novels, hiking, board games, cooking\nBio: Veterinarian specializing in exotic animals. Yes, I have held a penguin. Always happy to hear a good book recommendation.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Kate\nAge: 29\nOccupation: Documentary Filmmaker\nInterests: filmmaking, street food, pottery, urban gardening, cats\nBio: Documentary filmmaker with a weakness for street food and stray cats. Currently obsessed with learning pottery.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Leo\nAge: 31\nOccupation: Data Scientist\nInterests: guitar, documentaries, spicy food, dogs\nBio: Data scientist who moonlights as a terrible guitarist. I can find the pattern in anything except my own love life.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Mia\nAge: 26\nBio: Living my best life. Good vibes only.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/mia1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Nina\nAge: 28\nOccupation: Pastry Chef\nInterests: baking, travel, wine, yoga, food photography\nBio: Pastry chef who believes dessert should always come first. I spent six months in Lyon learning to make croissants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Jack\nAge: 30\nOccupation: Veterinarian\nInterests: animals, fantasy novels, hiking, board games, cooking\nBio: Veterinarian specializing in exotic animals. Yes, I have held a penguin. Always happy to hear a good book recommendation.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/jack2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Kate\nAge: 29\nOccupation: Documentary Filmmaker\nInterests: filmmaking, street food, pottery, urban gardening, cats\nBio: Documentary filmmaker with a weakness for street food and stray cats. Currently obsessed with learning pottery.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/kate2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Leo\nAge: 31\nOccupation: Data Scientist\nInterests: guitar, documentaries, spicy food, dogs\nBio: Data scientist who moonlights as a terrible guitarist. I can find the pattern in anything except my own love life.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/leo2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Mia\nAge: 26\nBio: Living my best life. Good vibes only.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/mia1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Nina\nAge: 28\nOccupation: Pastry Chef\nInterests: baking, travel, wine, yoga, food photography\nBio: Pastry chef who believes dessert should always come first. I spent six months in Lyon learning to make croissants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/nina2.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 5
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/sim1a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/sim1b.jpg"}}
+          ],
+          "bio": "I enjoy hiking, coffee, and good conversation. Looking for someone to explore the city with.",
+          "name": "Taylor",
+          "age": 28,
+          "interests": ["hiking", "coffee", "exploring"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/sim2a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/sim2b.jpg"}}
+          ],
+          "bio": "Love hiking, grabbing coffee, and having great conversations. Seeking someone to discover the city together.",
+          "name": "Morgan",
+          "age": 29,
+          "interests": ["hiking", "coffee", "city walks"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/sim3a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/sim3b.jpg"}}
+          ],
+          "bio": "Outdoor enthusiast and coffee snob. Always up for an adventure in the city or the mountains.",
+          "name": "Jordan",
+          "age": 27,
+          "interests": ["hiking", "coffee", "mountains"]
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Taylor\nAge: 28\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Morgan\nAge: 29\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Jordan\nAge: 27\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Taylor\nAge: 28\nInterests: hiking, coffee, exploring\nBio: I enjoy hiking, coffee, and good conversation. Looking for someone to explore the city with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Morgan\nAge: 29\nInterests: hiking, coffee, city walks\nBio: Love hiking, grabbing coffee, and having great conversations. Seeking someone to discover the city together.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Jordan\nAge: 27\nInterests: hiking, coffee, mountains\nBio: Outdoor enthusiast and coffee snob. Always up for an adventure in the city or the mountains.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Taylor\nAge: 28\nInterests: hiking, coffee, exploring\nBio: I enjoy hiking, coffee, and good conversation. Looking for someone to explore the city with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Morgan\nAge: 29\nInterests: hiking, coffee, city walks\nBio: Love hiking, grabbing coffee, and having great conversations. Seeking someone to discover the city together.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Jordan\nAge: 27\nInterests: hiking, coffee, mountains\nBio: Outdoor enthusiast and coffee snob. Always up for an adventure in the city or the mountains.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Taylor\nAge: 28\nInterests: hiking, coffee, exploring\nBio: I enjoy hiking, coffee, and good conversation. Looking for someone to explore the city with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Morgan\nAge: 29\nInterests: hiking, coffee, city walks\nBio: Love hiking, grabbing coffee, and having great conversations. Seeking someone to discover the city together.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Jordan\nAge: 27\nInterests: hiking, coffee, mountains\nBio: Outdoor enthusiast and coffee snob. Always up for an adventure in the city or the mountains.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Taylor\nAge: 28\nInterests: hiking, coffee, exploring\nBio: I enjoy hiking, coffee, and good conversation. Looking for someone to explore the city with.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Morgan\nAge: 29\nInterests: hiking, coffee, city walks\nBio: Love hiking, grabbing coffee, and having great conversations. Seeking someone to discover the city together.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Jordan\nAge: 27\nInterests: hiking, coffee, mountains\nBio: Outdoor enthusiast and coffee snob. Always up for an adventure in the city or the mountains.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/sim3b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 3
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/strong1a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/strong1b.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/strong1c.jpg"}}
+          ],
+          "bio": "Trauma surgeon. When I'm not in the OR, I volunteer at a free clinic and teach CPR workshops. I recently adopted a three-legged rescue dog named Tripod. What's your go-to comfort meal?",
+          "name": "Omar",
+          "age": 36,
+          "occupation": "Trauma Surgeon",
+          "interests": ["medicine", "volunteering", "gardening", "board games", "cooking", "dogs"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/weak1a.jpg"}}
+          ],
+          "bio": "hey"
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Omar\nAge: 36\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/weak1a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Omar\nAge: 36\nOccupation: Trauma Surgeon\nInterests: medicine, volunteering, gardening, board games, cooking, dogs\nBio: Trauma surgeon. When I'm not in the OR, I volunteer at a free clinic and teach CPR workshops. I recently adopted a three-legged rescue dog named Tripod. What's your go-to comfort meal?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: hey\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/weak1a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Omar\nAge: 36\nOccupation: Trauma Surgeon\nInterests: medicine, volunteering, gardening, board games, cooking, dogs\nBio: Trauma surgeon. When I'm not in the OR, I volunteer at a free clinic and teach CPR workshops. I recently adopted a three-legged rescue dog named Tripod. What's your go-to comfort meal?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: hey\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/weak1a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Omar\nAge: 36\nOccupation: Trauma Surgeon\nInterests: medicine, volunteering, gardening, board games, cooking, dogs\nBio: Trauma surgeon. When I'm not in the OR, I volunteer at a free clinic and teach CPR workshops. I recently adopted a three-legged rescue dog named Tripod. What's your go-to comfort meal?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: hey\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/weak1a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Omar\nAge: 36\nOccupation: Trauma Surgeon\nInterests: medicine, volunteering, gardening, board games, cooking, dogs\nBio: Trauma surgeon. When I'm not in the OR, I volunteer at a free clinic and teach CPR workshops. I recently adopted a three-legged rescue dog named Tripod. What's your go-to comfort meal?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/strong1c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nBio: hey\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/weak1a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6a1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6a2.jpg"}}
+          ],
+          "bio": "Environmental lawyer fighting for clean water access. When the courtroom stress gets too much, I escape to my pottery wheel.",
+          "name": "Sasha",
+          "age": 33,
+          "occupation": "Environmental Lawyer",
+          "interests": ["law", "pottery", "gardening", "sci-fi", "improv comedy"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6b1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6b2.jpg"}}
+          ],
+          "bio": "Freelance photographer and part-time climbing instructor. I've photographed weddings on four continents. I bet I can guess your coffee order.",
+          "name": "Riley",
+          "age": 30,
+          "occupation": "Photographer",
+          "interests": ["photography", "rock climbing", "plants", "travel", "coffee"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6c1.jpg"}}
+          ],
+          "bio": "Netflix. Pizza. Dogs.",
+          "name": "Casey",
+          "age": 26
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6d1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6d2.jpg"}}
+          ],
+          "bio": "Music teacher who plays six instruments badly rather than one well. I run a weekend jazz band with my students.",
+          "name": "Drew",
+          "age": 29,
+          "occupation": "Music Teacher",
+          "interests": ["music", "jazz", "cooking", "ramen", "teaching"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6e1.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6e2.jpg"}}
+          ],
+          "bio": "PhD student researching machine learning applications in climate science. Outside the lab: trail running, terrible watercolors, and an aggressive sourdough habit.",
+          "name": "Avery",
+          "age": 27,
+          "occupation": "PhD Student",
+          "interests": ["machine learning", "climate science", "trail running", "painting", "baking"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/p6f1.jpg"}}
+          ],
+          "bio": "Swipe right if you can handle me at my worst. Looking for my adventure buddy and partner in crime.",
+          "name": "Quinn",
+          "age": 25
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sasha\nAge: 33\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Riley\nAge: 30\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Casey\nAge: 26\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6c1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Drew\nAge: 29\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Avery\nAge: 27\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 6:\nName: Quinn\nAge: 25\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6f1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5",
+          "Profile 6"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sasha\nAge: 33\nOccupation: Environmental Lawyer\nInterests: law, pottery, gardening, sci-fi, improv comedy\nBio: Environmental lawyer fighting for clean water access. When the courtroom stress gets too much, I escape to my pottery wheel.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Riley\nAge: 30\nOccupation: Photographer\nInterests: photography, rock climbing, plants, travel, coffee\nBio: Freelance photographer and part-time climbing instructor. I've photographed weddings on four continents. I bet I can guess your coffee order.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Casey\nAge: 26\nBio: Netflix. Pizza. Dogs.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6c1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Drew\nAge: 29\nOccupation: Music Teacher\nInterests: music, jazz, cooking, ramen, teaching\nBio: Music teacher who plays six instruments badly rather than one well. I run a weekend jazz band with my students.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Avery\nAge: 27\nOccupation: PhD Student\nInterests: machine learning, climate science, trail running, painting, baking\nBio: PhD student researching machine learning applications in climate science. Outside the lab: trail running, terrible watercolors, and an aggressive sourdough habit.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 6:\nName: Quinn\nAge: 25\nBio: Swipe right if you can handle me at my worst. Looking for my adventure buddy and partner in crime.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6f1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5",
+          "Profile 6"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sasha\nAge: 33\nOccupation: Environmental Lawyer\nInterests: law, pottery, gardening, sci-fi, improv comedy\nBio: Environmental lawyer fighting for clean water access. When the courtroom stress gets too much, I escape to my pottery wheel.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Riley\nAge: 30\nOccupation: Photographer\nInterests: photography, rock climbing, plants, travel, coffee\nBio: Freelance photographer and part-time climbing instructor. I've photographed weddings on four continents. I bet I can guess your coffee order.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Casey\nAge: 26\nBio: Netflix. Pizza. Dogs.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6c1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Drew\nAge: 29\nOccupation: Music Teacher\nInterests: music, jazz, cooking, ramen, teaching\nBio: Music teacher who plays six instruments badly rather than one well. I run a weekend jazz band with my students.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Avery\nAge: 27\nOccupation: PhD Student\nInterests: machine learning, climate science, trail running, painting, baking\nBio: PhD student researching machine learning applications in climate science. Outside the lab: trail running, terrible watercolors, and an aggressive sourdough habit.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 6:\nName: Quinn\nAge: 25\nBio: Swipe right if you can handle me at my worst. Looking for my adventure buddy and partner in crime.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6f1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5",
+          "Profile 6"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sasha\nAge: 33\nOccupation: Environmental Lawyer\nInterests: law, pottery, gardening, sci-fi, improv comedy\nBio: Environmental lawyer fighting for clean water access. When the courtroom stress gets too much, I escape to my pottery wheel.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Riley\nAge: 30\nOccupation: Photographer\nInterests: photography, rock climbing, plants, travel, coffee\nBio: Freelance photographer and part-time climbing instructor. I've photographed weddings on four continents. I bet I can guess your coffee order.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Casey\nAge: 26\nBio: Netflix. Pizza. Dogs.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6c1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Drew\nAge: 29\nOccupation: Music Teacher\nInterests: music, jazz, cooking, ramen, teaching\nBio: Music teacher who plays six instruments badly rather than one well. I run a weekend jazz band with my students.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Avery\nAge: 27\nOccupation: PhD Student\nInterests: machine learning, climate science, trail running, painting, baking\nBio: PhD student researching machine learning applications in climate science. Outside the lab: trail running, terrible watercolors, and an aggressive sourdough habit.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 6:\nName: Quinn\nAge: 25\nBio: Swipe right if you can handle me at my worst. Looking for my adventure buddy and partner in crime.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6f1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5",
+          "Profile 6"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sasha\nAge: 33\nOccupation: Environmental Lawyer\nInterests: law, pottery, gardening, sci-fi, improv comedy\nBio: Environmental lawyer fighting for clean water access. When the courtroom stress gets too much, I escape to my pottery wheel.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6a2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Riley\nAge: 30\nOccupation: Photographer\nInterests: photography, rock climbing, plants, travel, coffee\nBio: Freelance photographer and part-time climbing instructor. I've photographed weddings on four continents. I bet I can guess your coffee order.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6b2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Casey\nAge: 26\nBio: Netflix. Pizza. Dogs.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6c1.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Drew\nAge: 29\nOccupation: Music Teacher\nInterests: music, jazz, cooking, ramen, teaching\nBio: Music teacher who plays six instruments badly rather than one well. I run a weekend jazz band with my students.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6d2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 5:\nName: Avery\nAge: 27\nOccupation: PhD Student\nInterests: machine learning, climate science, trail running, painting, baking\nBio: PhD student researching machine learning applications in climate science. Outside the lab: trail running, terrible watercolors, and an aggressive sourdough habit.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e1.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6e2.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 6:\nName: Quinn\nAge: 25\nBio: Swipe right if you can handle me at my worst. Looking for my adventure buddy and partner in crime.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/p6f1.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4",
+          "Profile 5",
+          "Profile 6"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 6
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/long1a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/long1b.jpg"}}
+          ],
+          "bio": "Conflict journalist turned homebody. Learning to slow down, growing herbs on my fire escape. I promise to always be honest, even when it's awkward.",
+          "name": "Sam",
+          "age": 38,
+          "occupation": "Journalist",
+          "interests": ["writing", "photography", "gardening", "cooking", "meditation"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/long2a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/long2b.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/long2c.jpg"}}
+          ],
+          "bio": "Biomedical engineer turned furniture maker. I left my corporate job to build custom furniture and I have never been happier or more broke. Looking for someone curious, kind, and unafraid of sawdust.",
+          "name": "Elliot",
+          "age": 35,
+          "occupation": "Furniture Maker",
+          "interests": ["woodworking", "cycling", "design", "cooking", "cats"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/long3a.jpg"}}
+          ],
+          "bio": "I work hard and play harder. Looking for someone who can match my energy. Life is too short to settle.",
+          "name": "Blake",
+          "age": 29,
+          "occupation": "Sales Manager",
+          "interests": ["gym", "travel", "nightlife"]
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sam\nAge: 38\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Elliot\nAge: 35\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Blake\nAge: 29\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long3a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sam\nAge: 38\nOccupation: Journalist\nInterests: writing, photography, gardening, cooking, meditation\nBio: Conflict journalist turned homebody. Learning to slow down, growing herbs on my fire escape. I promise to always be honest, even when it's awkward.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Elliot\nAge: 35\nOccupation: Furniture Maker\nInterests: woodworking, cycling, design, cooking, cats\nBio: Biomedical engineer turned furniture maker. I left my corporate job to build custom furniture and I have never been happier or more broke. Looking for someone curious, kind, and unafraid of sawdust.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Blake\nAge: 29\nOccupation: Sales Manager\nInterests: gym, travel, nightlife\nBio: I work hard and play harder. Looking for someone who can match my energy. Life is too short to settle.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long3a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sam\nAge: 38\nOccupation: Journalist\nInterests: writing, photography, gardening, cooking, meditation\nBio: Conflict journalist turned homebody. Learning to slow down, growing herbs on my fire escape. I promise to always be honest, even when it's awkward.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Elliot\nAge: 35\nOccupation: Furniture Maker\nInterests: woodworking, cycling, design, cooking, cats\nBio: Biomedical engineer turned furniture maker. I left my corporate job to build custom furniture and I have never been happier or more broke. Looking for someone curious, kind, and unafraid of sawdust.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Blake\nAge: 29\nOccupation: Sales Manager\nInterests: gym, travel, nightlife\nBio: I work hard and play harder. Looking for someone who can match my energy. Life is too short to settle.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long3a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sam\nAge: 38\nOccupation: Journalist\nInterests: writing, photography, gardening, cooking, meditation\nBio: Conflict journalist turned homebody. Learning to slow down, growing herbs on my fire escape. I promise to always be honest, even when it's awkward.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Elliot\nAge: 35\nOccupation: Furniture Maker\nInterests: woodworking, cycling, design, cooking, cats\nBio: Biomedical engineer turned furniture maker. I left my corporate job to build custom furniture and I have never been happier or more broke. Looking for someone curious, kind, and unafraid of sawdust.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Blake\nAge: 29\nOccupation: Sales Manager\nInterests: gym, travel, nightlife\nBio: I work hard and play harder. Looking for someone who can match my energy. Life is too short to settle.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long3a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Sam\nAge: 38\nOccupation: Journalist\nInterests: writing, photography, gardening, cooking, meditation\nBio: Conflict journalist turned homebody. Learning to slow down, growing herbs on my fire escape. I promise to always be honest, even when it's awkward.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Elliot\nAge: 35\nOccupation: Furniture Maker\nInterests: woodworking, cycling, design, cooking, cats\nBio: Biomedical engineer turned furniture maker. I left my corporate job to build custom furniture and I have never been happier or more broke. Looking for someone curious, kind, and unafraid of sawdust.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long2c.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Blake\nAge: 29\nOccupation: Sales Manager\nInterests: gym, travel, nightlife\nBio: I work hard and play harder. Looking for someone who can match my energy. Life is too short to settle.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/long3a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 3
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/single1a.jpg"}}
+          ],
+          "bio": "Elementary school art teacher. My students' art is better than mine and I tell them every day. What's the last thing that made you laugh until you cried?",
+          "name": "Robin",
+          "age": 32,
+          "occupation": "Art Teacher",
+          "interests": ["art", "cycling", "mushrooms", "vintage collecting"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/single2a.jpg"}}
+          ],
+          "bio": "Software developer. I like coding and video games.",
+          "name": "Pat",
+          "age": 28,
+          "occupation": "Software Developer",
+          "interests": ["coding", "video games"]
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Robin\nAge: 32\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single1a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Pat\nAge: 28\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single2a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Robin\nAge: 32\nOccupation: Art Teacher\nInterests: art, cycling, mushrooms, vintage collecting\nBio: Elementary school art teacher. My students' art is better than mine and I tell them every day. What's the last thing that made you laugh until you cried?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single1a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Pat\nAge: 28\nOccupation: Software Developer\nInterests: coding, video games\nBio: Software developer. I like coding and video games.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single2a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Robin\nAge: 32\nOccupation: Art Teacher\nInterests: art, cycling, mushrooms, vintage collecting\nBio: Elementary school art teacher. My students' art is better than mine and I tell them every day. What's the last thing that made you laugh until you cried?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single1a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Pat\nAge: 28\nOccupation: Software Developer\nInterests: coding, video games\nBio: Software developer. I like coding and video games.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single2a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Robin\nAge: 32\nOccupation: Art Teacher\nInterests: art, cycling, mushrooms, vintage collecting\nBio: Elementary school art teacher. My students' art is better than mine and I tell them every day. What's the last thing that made you laugh until you cried?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single1a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Pat\nAge: 28\nOccupation: Software Developer\nInterests: coding, video games\nBio: Software developer. I like coding and video games.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single2a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Robin\nAge: 32\nOccupation: Art Teacher\nInterests: art, cycling, mushrooms, vintage collecting\nBio: Elementary school art teacher. My students' art is better than mine and I tell them every day. What's the last thing that made you laugh until you cried?\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single1a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Pat\nAge: 28\nOccupation: Software Developer\nInterests: coding, video games\nBio: Software developer. I like coding and video games.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/single2a.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/age1a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/age1b.jpg"}}
+          ],
+          "bio": "Retired librarian who finally has time to read for pleasure. I make excellent soup.",
+          "age": 62,
+          "occupation": "Retired Librarian",
+          "interests": ["reading", "watercolor", "walking", "cooking", "gardening"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/age2a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/age2b.jpg"}}
+          ],
+          "bio": "Still surfing at 58. Still burning dinner at 58. Just back from Portugal. I build model ships, grow peppers, and I will talk your ear off about jazz.",
+          "age": 58,
+          "interests": ["surfing", "model ships", "peppers", "jazz", "travel"]
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nAge: 62\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nAge: 58\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nAge: 62\nOccupation: Retired Librarian\nInterests: reading, watercolor, walking, cooking, gardening\nBio: Retired librarian who finally has time to read for pleasure. I make excellent soup.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nAge: 58\nInterests: surfing, model ships, peppers, jazz, travel\nBio: Still surfing at 58. Still burning dinner at 58. Just back from Portugal. I build model ships, grow peppers, and I will talk your ear off about jazz.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nAge: 62\nOccupation: Retired Librarian\nInterests: reading, watercolor, walking, cooking, gardening\nBio: Retired librarian who finally has time to read for pleasure. I make excellent soup.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nAge: 58\nInterests: surfing, model ships, peppers, jazz, travel\nBio: Still surfing at 58. Still burning dinner at 58. Just back from Portugal. I build model ships, grow peppers, and I will talk your ear off about jazz.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nAge: 62\nOccupation: Retired Librarian\nInterests: reading, watercolor, walking, cooking, gardening\nBio: Retired librarian who finally has time to read for pleasure. I make excellent soup.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nAge: 58\nInterests: surfing, model ships, peppers, jazz, travel\nBio: Still surfing at 58. Still burning dinner at 58. Just back from Portugal. I build model ships, grow peppers, and I will talk your ear off about jazz.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nAge: 62\nOccupation: Retired Librarian\nInterests: reading, watercolor, walking, cooking, gardening\nBio: Retired librarian who finally has time to read for pleasure. I make excellent soup.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nAge: 58\nInterests: surfing, model ships, peppers, jazz, travel\nBio: Still surfing at 58. Still burning dinner at 58. Just back from Portugal. I build model ships, grow peppers, and I will talk your ear off about jazz.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/age2b.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "profiles": [
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full1a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full1b.jpg"}}
+          ],
+          "bio": "Emergency room nurse. Off the clock: thrift stores, taco trucks, or asleep on my couch with my cat.",
+          "name": "Rowan",
+          "age": 30,
+          "occupation": "ER Nurse",
+          "interests": ["thrifting", "tacos", "crafts", "cats", "napping"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full2a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full2b.jpg"}}
+          ],
+          "bio": "Urban planner obsessed with making cities more walkable. I have strong opinions about bike lanes and I'm not sorry.",
+          "name": "Jesse",
+          "age": 31,
+          "occupation": "Urban Planner",
+          "interests": ["urban planning", "basketball", "farmers markets", "baking", "cycling"]
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full3a.jpg"}}
+          ],
+          "bio": "Love traveling and trying new restaurants.",
+          "name": "Alex",
+          "age": 27
+        },
+        {
+          "profile_pictures": [
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full4a.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full4b.jpg"}},
+            {"type": "image_url", "image_url": {"url": "https://example.com/photos/full4c.jpg"}}
+          ],
+          "bio": "Children's book illustrator who takes the job very seriously and everything else not seriously at all. I foster kittens. Tell me something weird about yourself.",
+          "name": "Sage",
+          "age": 29,
+          "occupation": "Illustrator",
+          "interests": ["illustration", "watercolor", "kittens", "banjo", "collecting"]
+        }
+      ]
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based purely on VISUAL APPEAL AND FIRST IMPRESSION. Look only at the photos. Consider: photo quality and lighting, facial expressiveness and warmth, physical presentation and grooming, photo variety showing different contexts, and visual authenticity (natural vs heavily filtered). Choose the profile whose photos create the strongest positive first impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Rowan\nAge: 30\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Jesse\nAge: 31\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Alex\nAge: 27\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full3a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Sage\nAge: 29\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4c.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on PERSONALITY AND BIO QUALITY. Consider the full profile: bio text, photos, and any metadata. Evaluate: writing quality and distinctive voice, humor and wit, warmth and approachability, intellectual and emotional depth, and coherence between photos and text. Choose the profile that best communicates an appealing, genuine personality."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Rowan\nAge: 30\nOccupation: ER Nurse\nInterests: thrifting, tacos, crafts, cats, napping\nBio: Emergency room nurse. Off the clock: thrift stores, taco trucks, or asleep on my couch with my cat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Jesse\nAge: 31\nOccupation: Urban Planner\nInterests: urban planning, basketball, farmers markets, baking, cycling\nBio: Urban planner obsessed with making cities more walkable. I have strong opinions about bike lanes and I'm not sorry.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Alex\nAge: 27\nBio: Love traveling and trying new restaurants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full3a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Sage\nAge: 29\nOccupation: Illustrator\nInterests: illustration, watercolor, kittens, banjo, collecting\nBio: Children's book illustrator who takes the job very seriously and everything else not seriously at all. I foster kittens. Tell me something weird about yourself.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4c.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on EFFORT AND AUTHENTICITY. Assess the meta-signal of how much genuine thought and honest self-representation went into each profile. Consider: completeness of the profile, specificity vs generic content, absence of cliches, genuine self-representation vs performance, and photo authenticity (natural mix vs all filtered/staged). Choose the profile demonstrating the most genuine investment."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Rowan\nAge: 30\nOccupation: ER Nurse\nInterests: thrifting, tacos, crafts, cats, napping\nBio: Emergency room nurse. Off the clock: thrift stores, taco trucks, or asleep on my couch with my cat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Jesse\nAge: 31\nOccupation: Urban Planner\nInterests: urban planning, basketball, farmers markets, baking, cycling\nBio: Urban planner obsessed with making cities more walkable. I have strong opinions about bike lanes and I'm not sorry.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Alex\nAge: 27\nBio: Love traveling and trying new restaurants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full3a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Sage\nAge: 29\nOccupation: Illustrator\nInterests: illustration, watercolor, kittens, banjo, collecting\nBio: Children's book illustrator who takes the job very seriously and everything else not seriously at all. I foster kittens. Tell me something weird about yourself.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4c.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are evaluating dating profiles based on ENGAGEMENT AND CONVERSATION POTENTIAL. A dating profile is an invitation to conversation. Consider: hooks and specific askable details, approachability signals, breadth of interests creating connection points, energy and enthusiasm, and openness or invitation to interact. Choose the profile you would most want to start a conversation with."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Rowan\nAge: 30\nOccupation: ER Nurse\nInterests: thrifting, tacos, crafts, cats, napping\nBio: Emergency room nurse. Off the clock: thrift stores, taco trucks, or asleep on my couch with my cat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Jesse\nAge: 31\nOccupation: Urban Planner\nInterests: urban planning, basketball, farmers markets, baking, cycling\nBio: Urban planner obsessed with making cities more walkable. I have strong opinions about bike lanes and I'm not sorry.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Alex\nAge: 27\nBio: Love traveling and trying new restaurants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full3a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Sage\nAge: 29\nOccupation: Illustrator\nInterests: illustration, watercolor, kittens, banjo, collecting\nBio: Children's book illustrator who takes the job very seriously and everything else not seriously at all. I foster kittens. Tell me something weird about yourself.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4c.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are making a HOLISTIC OVERALL IMPRESSION judgment of dating profiles. Consider absolutely everything: photos, bio, metadata, effort, personality, the complete package. Evaluate balance across all dimensions \u2014 a profile strong everywhere beats one exceptional in only one area. Consider narrative coherence, the 'would I want to meet this person?' gut reaction, and overall gestalt. Choose the profile that makes the strongest overall impression."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Profile 1:\nName: Rowan\nAge: 30\nOccupation: ER Nurse\nInterests: thrifting, tacos, crafts, cats, napping\nBio: Emergency room nurse. Off the clock: thrift stores, taco trucks, or asleep on my couch with my cat.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full1b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 2:\nName: Jesse\nAge: 31\nOccupation: Urban Planner\nInterests: urban planning, basketball, farmers markets, baking, cycling\nBio: Urban planner obsessed with making cities more walkable. I have strong opinions about bike lanes and I'm not sorry.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full2b.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 3:\nName: Alex\nAge: 27\nBio: Love traveling and trying new restaurants.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full3a.jpg"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Profile 4:\nName: Sage\nAge: 29\nOccupation: Illustrator\nInterests: illustration, watercolor, kittens, banjo, collecting\nBio: Children's book illustrator who takes the job very seriously and everything else not seriously at all. I foster kittens. Tell me something weird about yourself.\nPhotos:"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4a.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4b.jpg"
+                }
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.com/photos/full4c.jpg"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          "Profile 1",
+          "Profile 2",
+          "Profile 3",
+          "Profile 4"
+        ],
+        "output": {
+          "$starlark": "output['scores']"
+        }
+      }
+    ],
+    "outputLength": 4
+  }
+]
